@@ -11,13 +11,13 @@ stages:
      steps:
       - task: UseDotNet@2
         inputs:
-            version: "9.x"
+            version: "8.x"
       - task: DotNetCoreCLI@2
         displayName: Install EF Core Tool
         inputs:
           command: custom
           custom: "tool"
-          arguments:  install --global dotnet-ef --version 9.0.11
+          arguments:  install --global dotnet-ef --version 8.0.22
       - task: efcore-migration-script-generator-task@1
         displayName: 'Generate Migration Scripts'
         inputs:
