@@ -12,7 +12,7 @@ stages:
       - task: efcore-migration-script-generator-task@1
         displayName: 'Generate Migration Scripts'
         inputs:
-          projectpath: 'Source\MinimalApi.csproj'
+          projectpath: 'Source/MinimalApi.csproj'
           databasecontexts: 'TodoDbContext'
           targetfolder: '$(build.artifactstagingdirectory)/migrations'
       - task: PublishBuildArtifacts@1
