@@ -1,0 +1,88 @@
+trigger:
+- main
+
+pool: 
+  vmImage: ubuntu-latest
+
+variables:
+- name: buildConfiguration
+  value: 'Release'
+
+jobs:
+- job: BuildAndTest
+  steps:
+    - task: UseDotNet@2
+      displayName: 'Use .NET Core sdk 8.0.x'
+      inputs:
+        packageType: 'sdk'
+        version: '8.0.x'
+    - task: NuGetToolInstaller@1
+    - task: DotNetCoreCLI@2
+      displayName: "Restore nuget packages"
+      inputs:
+        command: 'restore'
+        projects: '$(System.DefaultWorkingDirectory)/Source/MinimalApi.csproj'
+    - task: SonarCloudPrepare@3
+      condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
+      inputs:
+        SonarQube: 'SonarQube Cloud service connection'
+        organization: 'bakirkarovic0249'
+        scannerMode: 'dotnet'
+        projectKey: 'MinimalApi'
+        projectName: 'MinimalApi'
+        extraProperties: |
+          # Additional properties that will be passed to the scanner, 
+          # Put one key=value per line, example:
+          # sonar.exclusions=**/*.bin
+          sonar.inclusion=**/*.cs
+          sonar.exclusions=**/*Tests*/*.*
+          sonar.coverage.exclusions=**/Program.cs,**/Startup.cs,**/AutoMapper/*.cs,**/Entities/*.cs,**/DBContext/*.cs,**/Dto/*.cs,**/RepositoryImplementations/*.cs
+          sonar.cs.vstest.reportsPaths=$(Agent.TempDirectory)/*.trx
+          sonar.cs.opencover.reportsPaths=$(Agent.TempDirectory)/**/*.opencover.xml
+    - task: DotNetCoreCLI@2
+      displayName: Build
+      inputs:
+        command: 'build'
+        projects: '$(System.DefaultWorkingDirectory)/Source/MinimalApi.csproj'
+        arguments: '--configuration $(BuildConfiguration) --output $(Build.ArtifactStagingDirectory) --no-restore'
+    - task: DotNetCoreCLI@2
+      displayName: "Execute Tests"
+      inputs:
+        command: test
+        publishTestResults: false
+        projects: 'Tests/**/*.Tests.csproj'
+        arguments: >-
+          --results-directory $(Agent.TempDirectory) 
+          --logger trx 
+          --collect:"XPlat Code Coverage;Format=json,cobertura,opencover"
+    - task: PublishTestResults@2
+      displayName: "Publish test results to pipeline"
+      condition: succeededOrFailed()
+      inputs:
+        testResultsFormat: 'VSTest'
+        testResultsFiles: '**/*.trx'
+        # Agent.TempDirectory is a temporary folder that is cleaned after each pipeline job. 
+        # This directory is used by tasks such as .NET Core CLI task to hold
+        #  temporary items like test results before they are published.
+        searchFolder: $(Agent.TempDirectory)
+        mergeTestResults: true
+    - task: reportgenerator@5
+      # install via Azure DevOps marketplace
+      displayName: 'Report generator'
+      inputs:
+        reports: '$(Agent.TempDirectory)/**/*.opencover.xml'
+        targetdir: '$(Build.SourcesDirectory)/CoverageResults'
+        reporttypes: 'HtmlInline_AzurePipelines;Cobertura'
+    - task: PublishCodeCoverageResults@2
+      displayName: 'Publish code coverage results'
+      inputs:
+        summaryFileLocation: '$(Build.SourcesDirectory)/CoverageResults/Cobertura.xml'
+    - task: SonarCloudAnalyze@3
+      condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
+    - task: SonarCloudPublish@3
+      condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
+      inputs:
+        pollingTimeoutSec: '300'
+    - task: PostBuildCleanup@4
+    # install via Azure DevOps marketplace
+      condition: always()
