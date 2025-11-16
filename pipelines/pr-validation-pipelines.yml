@@ -68,9 +68,9 @@ jobs:
         mergeTestResults: true
     - task: reportgenerator@5
       # install via Azure DevOps marketplace
-      displayName: 'Merge code coverage reports'
+      displayName: 'Report generator'
       inputs:
-        reports: '$(Build.SourcesDirectory)/**/*.opencover.xml'
+        reports: '$(Agent.TempDirectory)/**/*.opencover.xml'
         targetdir: '$(Build.SourcesDirectory)/CoverageResults'
         reporttypes: 'HtmlInline_AzurePipelines;Cobertura'
     - task: PublishCodeCoverageResults@1
