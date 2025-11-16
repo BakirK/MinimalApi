@@ -27,7 +27,7 @@ jobs:
         SonarQube: 'SonarQube Cloud service connection'
         organization: 'bakirkarovic0249'
         scannerMode: 'dotnet'
-        projectKey: 'MinimalApi'
+        projectKey: 'bakirkarovic0249_MinimalApi'
         projectName: 'MinimalApi'
         extraProperties: |
           # Additional properties that will be passed to the scanner, 
@@ -73,13 +73,12 @@ jobs:
         reports: '$(Agent.TempDirectory)/**/*.opencover.xml'
         targetdir: '$(Build.SourcesDirectory)/CoverageResults'
         reporttypes: 'HtmlInline_AzurePipelines;Cobertura'
-    - task: PublishCodeCoverageResults@1
+    - task: PublishCodeCoverageResults@2
       displayName: 'Publish code coverage results'
       inputs:
-        codeCoverageTool: Cobertura
         summaryFileLocation: '$(Build.SourcesDirectory)/CoverageResults/Cobertura.xml'
     - task: SonarCloudAnalyze@3
-    - task: SonarCloudPublish@1
+    - task: SonarCloudPublish@3
       inputs:
         pollingTimeoutSec: '300'
     - task: PostBuildCleanup@4
