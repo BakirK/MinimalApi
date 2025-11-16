@@ -16,8 +16,8 @@ stages:
         displayName: Install EF Core Tool
         inputs:
           command: custom
-          custom: "tool "
-          arguments: install dotnet-ef --version 9.0.11
+          custom: "tool"
+          arguments:  install --global dotnet-ef --version 9.0.11
       - task: efcore-migration-script-generator-task@1
         displayName: 'Generate Migration Scripts'
         inputs:
