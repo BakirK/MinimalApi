@@ -51,7 +51,6 @@ jobs:
         publishTestResults: false
         projects: 'Tests/**/*.Tests.csproj'
         arguments: >-
-          --configuration $(testConfiguration) 
           --results-directory $(Agent.TempDirectory) 
           --logger trx 
           --collect:"XPlat Code Coverage;Format=json,cobertura,opencover"
