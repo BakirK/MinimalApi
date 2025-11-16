@@ -29,7 +29,7 @@ stages:
     - task: Docker@2
       displayName: Build an image
       inputs:
-        containerRegistry: 'aplab2025demoacr-1088'
+        containerRegistry: 'aplab2025demoacr'
         repository: '$(imageRepository)'
         command: 'buildAndPush'
         Dockerfile: 'Source/Dockerfile'
@@ -38,7 +38,7 @@ stages:
     - task: Docker@2
       displayName: Push the image to container registry
       inputs:
-        containerRegistry: 'aplab2025demoacr-1088'
+        containerRegistry: 'aplab2025demoacr'
         repository: '$(imageRepository)'
         command: 'push'
         tags: '$(tag)'
