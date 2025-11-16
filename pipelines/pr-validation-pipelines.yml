@@ -27,7 +27,7 @@ jobs:
         SonarQube: 'SonarQube Cloud service connection'
         organization: 'bakirkarovic0249'
         scannerMode: 'dotnet'
-        projectKey: 'bakirkarovic0249_MinimalApi'
+        projectKey: 'MinimalApi'
         projectName: 'MinimalApi'
         extraProperties: |
           # Additional properties that will be passed to the scanner, 
