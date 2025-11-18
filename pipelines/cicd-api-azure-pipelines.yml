@@ -14,8 +14,6 @@ resources:
 - repo: self
 
 variables:
-  # Container registry service connection established during pipeline creation
-  dockerRegistryServiceConnection: '60189dbf-cf10-4171-b524-6038b81719f4'
   imageRepository: 'minimalapi'
   tag: '$(Build.BuildId)'
 
