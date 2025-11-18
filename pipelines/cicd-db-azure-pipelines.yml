@@ -24,12 +24,18 @@ stages:
           command: custom
           custom: "tool"
           arguments:  install --global dotnet-ef --version 8.0.22
-      - task: efcore-migration-script-generator-task@1
-        displayName: 'Generate Migration Scripts'
+      - task: DotNetCoreCLI@2
+        displayName: Install EF Core Tool
         inputs:
-          projectpath: 'Source/MinimalApi.csproj'
-          databasecontexts: 'TodoDbContext'
-          targetfolder: '$(build.artifactstagingdirectory)/migrations'
+          command: custom
+          custom: "tool"
+          arguments:  install --global dotnet-ef --version 8.0.22
+      # - task: efcore-migration-script-generator-task@1
+      #   displayName: 'Generate Migration Scripts'
+      #   inputs:
+      #     projectpath: 'Source/MinimalApi.csproj'
+      #     databasecontexts: 'TodoDbContext'
+      #     targetfolder: '$(build.artifactstagingdirectory)/migrations'
       - task: PublishBuildArtifacts@1
         inputs:
           PathtoPublish: '$(Build.ArtifactStagingDirectory)/migrations'
