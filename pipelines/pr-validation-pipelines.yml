@@ -1,5 +1,4 @@
-trigger:
-- main
+trigger: none
 
 pool: 
   vmImage: ubuntu-latest
@@ -71,12 +70,12 @@ jobs:
       displayName: 'Report generator'
       inputs:
         reports: '$(Agent.TempDirectory)/**/*.opencover.xml'
-        targetdir: '$(Build.SourcesDirectory)/CoverageResults'
+        targetdir: '$(Agent.TempDirectory)/CoverageResults'
         reporttypes: 'HtmlInline_AzurePipelines;Cobertura'
     - task: PublishCodeCoverageResults@2
       displayName: 'Publish code coverage results'
       inputs:
-        summaryFileLocation: '$(Build.SourcesDirectory)/CoverageResults/Cobertura.xml'
+        summaryFileLocation: '$(Agent.TempDirectory)/CoverageResults/Cobertura.xml'
     - task: SonarCloudAnalyze@3
       condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
     - task: SonarCloudPublish@3
