@@ -49,14 +49,10 @@ stages:
   jobs:
   - job: Deploy
     steps:
-    - task: AzureRmWebAppDeployment@5
+    - task: AzureWebAppContainer@1
       inputs:
-        ConnectionType: 'AzureRM'
         azureSubscription: 'aplab2025demo-ARM connection'
-        appType: 'webAppContainer'
-        WebAppName: 'ApLab2025WebApp'
-        DockerNamespace: 'aplab2025demoacr.azurecr.io'
-        DockerRepository: '$(imageRepository)'
-        DockerImageTag: '$(tag)'
+        appName: 'ApLab2025WebApp'
+        containers: 'aplab2025demoacr.azurecr.io/$(imageRepository):$(tag)'
     - task: PostBuildCleanup@4
       condition: always()
