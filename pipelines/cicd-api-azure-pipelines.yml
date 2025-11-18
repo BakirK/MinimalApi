@@ -3,12 +3,16 @@
 # https://docs.microsoft.com/azure/devops/pipelines/languages/docker
 
 trigger:
-- main
-paths:
-  exclude:
-  - JwtGenerator/**/*
-  - pipelines/pr-validation-pipelines.yml
-  - pipelines/cicd-db-azure-pipelines.yml
+  branches:
+  - main
+  paths:
+    include: 
+    - **
+    exclude:
+    - JwtGenerator/**/*
+    - pipelines/pr-validation-pipelines.yml
+    - pipelines/cicd-db-azure-pipelines.yml
+    - Source/Data/Migrations/**/*
 
 resources:
 - repo: self
