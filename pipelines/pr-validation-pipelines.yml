@@ -34,7 +34,7 @@ jobs:
           # Put one key=value per line, example:
           # sonar.exclusions=**/*.bin
           sonar.inclusion=**/*.cs
-          sonar.exclusions=**/*Tests*/*.*
+          sonar.exclusions=**/*Tests*/*.*,**/*.html
           sonar.coverage.exclusions=**/Program.cs,**/Startup.cs,**/AutoMapper/*.cs,**/Entities/*.cs,**/DBContext/*.cs,**/Dto/*.cs,**/RepositoryImplementations/*.cs
           sonar.cs.vstest.reportsPaths=$(Agent.TempDirectory)/*.trx
           sonar.cs.opencover.reportsPaths=$(Agent.TempDirectory)/**/*.opencover.xml
