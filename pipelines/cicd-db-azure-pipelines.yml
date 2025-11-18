@@ -1,5 +1,11 @@
 trigger:
-- main
+  branches:
+    include:
+    - main
+  paths:
+    include:
+    - pipelines/cicd-db-azure-pipelines.yml
+    - Source/Data/Migrations/**/*
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -11,7 +17,7 @@ stages:
      steps:
       - task: UseDotNet@2
         inputs:
-            version: "8.x"
+            version: "8.0.22"
       - task: DotNetCoreCLI@2
         displayName: Install EF Core Tool
         inputs:
