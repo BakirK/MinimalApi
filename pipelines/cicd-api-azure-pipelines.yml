@@ -4,10 +4,9 @@
 
 trigger:
   branches:
-  - main
+    include:
+    - main
   paths:
-    include: 
-    - **
     exclude:
     - JwtGenerator/**/*
     - pipelines/pr-validation-pipelines.yml
