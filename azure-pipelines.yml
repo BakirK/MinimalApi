@@ -19,7 +19,7 @@ variables:
 
 stages:
 - stage: Build
-  displayName: Build and push stage
+  displayName: Build and push
   jobs:
   - job: Build
     displayName: Build
@@ -42,5 +42,21 @@ stages:
         repository: '$(imageRepository)'
         command: 'push'
         tags: '$(tag)'
+    - task: PostBuildCleanup@4
+      condition: always()
+- stage: DEV
+  dependsOn: Build
+  jobs:
+  - job: Deploy
+    steps:
+    - task: AzureRmWebAppDeployment@5
+      inputs:
+        ConnectionType: 'AzureRM'
+        azureSubscription: 'aplab2025demo-ARM connection'
+        appType: 'webAppContainer'
+        WebAppName: 'ApLab2025WebApp'
+        DockerNamespace: 'aplab2025demoacr.azurecr.io'
+        DockerRepository: '$(imageRepository)'
+        DockerImageTag: '$(tag)'
     - task: PostBuildCleanup@4
       condition: always()
