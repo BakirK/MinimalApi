@@ -44,6 +44,7 @@ stages:
 - stage: DEV
   jobs:
   - job: 'deploy'
+    pool: 'windows-latest'
     steps:
     - task: DownloadBuildArtifacts@1
       inputs:
