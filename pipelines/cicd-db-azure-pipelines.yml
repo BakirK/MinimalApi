@@ -45,7 +45,7 @@ stages:
   jobs:
   - job: 'deploy'
     pool:
-      vmImage: 'ubuntu-latest'
+      vmImage: 'windows-latest'
     steps:
     - task: DownloadBuildArtifacts@1
       inputs:
