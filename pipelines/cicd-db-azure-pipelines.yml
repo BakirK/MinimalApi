@@ -45,18 +45,18 @@ stages:
   jobs:
   - job: 'deploy'
     steps:
-  - task: DownloadBuildArtifacts@1
-    inputs:
-      buildType: 'current'
-      downloadType: 'single'
-      artifactName: 'migrations'
-      downloadPath: '$(System.ArtifactsDirectory)'
-  - task: SqlAzureDacpacDeployment@1
-    inputs:
-      azureSubscription: 'aplab2025demo-ARM connection'
-      AuthenticationType: 'servicePrincipal'
-      ServerName: 'aplab2025webapp-server.database.windows.net'
-      DatabaseName: 'aplab2025webapp-database'
-      deployType: 'SqlTask'
-      SqlFile: '$(System.ArtifactsDirectory)/migrations/TodoDbContext.sql'
-      IpDetectionMethod: 'AutoDetect'
+    - task: DownloadBuildArtifacts@1
+      inputs:
+        buildType: 'current'
+        downloadType: 'single'
+        artifactName: 'migrations'
+        downloadPath: '$(System.ArtifactsDirectory)'
+    - task: SqlAzureDacpacDeployment@1
+      inputs:
+        azureSubscription: 'aplab2025demo-ARM connection'
+        AuthenticationType: 'servicePrincipal'
+        ServerName: 'aplab2025webapp-server.database.windows.net'
+        DatabaseName: 'aplab2025webapp-database'
+        deployType: 'SqlTask'
+        SqlFile: '$(System.ArtifactsDirectory)/migrations/TodoDbContext.sql'
+        IpDetectionMethod: 'AutoDetect'
