@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using MinimalApi.Data;
 
 #nullable disable
 
@@ -16,18 +17,18 @@ namespace MinimalApi.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.0")
+                .HasAnnotation("ProductVersion", "8.0.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
+            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("TodoItem", b =>
+            modelBuilder.Entity("MinimalApi.Models.TodoItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("datetime2");
@@ -59,40 +60,191 @@ namespace MinimalApi.Data.Migrations
                     b.ToTable("TodoItems", (string)null);
 
                     b.ToTable(tb => tb.IsTemporal(ttb =>
-                        {
-                            ttb
-                                .HasPeriodStart("PeriodStart")
-                                .HasColumnName("PeriodStart");
-                            ttb
-                                .HasPeriodEnd("PeriodEnd")
-                                .HasColumnName("PeriodEnd");
-                        }
-                    ));
+                            {
+                                ttb.UseHistoryTable("TodoItemsHistory");
+                                ttb
+                                    .HasPeriodStart("PeriodStart")
+                                    .HasColumnName("PeriodStart");
+                                ttb
+                                    .HasPeriodEnd("PeriodEnd")
+                                    .HasColumnName("PeriodEnd");
+                            }));
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            CreatedOn = new DateTime(2021, 12, 1, 5, 47, 6, 969, DateTimeKind.Utc).AddTicks(6540),
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8231),
                             IsCompleted = false,
                             Title = "Todo Item 1",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8282),
+                            IsCompleted = false,
+                            Title = "Todo Item 2",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8289),
+                            IsCompleted = false,
+                            Title = "Todo Item 3",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8297),
+                            IsCompleted = false,
+                            Title = "Todo Item 4",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8487),
+                            IsCompleted = false,
+                            Title = "Todo Item 5",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8506),
+                            IsCompleted = false,
+                            Title = "Todo Item 6",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8514),
+                            IsCompleted = false,
+                            Title = "Todo Item 7",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8521),
+                            IsCompleted = false,
+                            Title = "Todo Item 8",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8529),
+                            IsCompleted = false,
+                            Title = "Todo Item 9",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8537),
+                            IsCompleted = false,
+                            Title = "Todo Item 10",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8545),
+                            IsCompleted = false,
+                            Title = "Todo Item 11",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8552),
+                            IsCompleted = false,
+                            Title = "Todo Item 12",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8559),
+                            IsCompleted = false,
+                            Title = "Todo Item 13",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8566),
+                            IsCompleted = false,
+                            Title = "Todo Item 14",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8573),
+                            IsCompleted = false,
+                            Title = "Todo Item 15",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8579),
+                            IsCompleted = false,
+                            Title = "Todo Item 16",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8586),
+                            IsCompleted = false,
+                            Title = "Todo Item 17",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8594),
+                            IsCompleted = false,
+                            Title = "Todo Item 18",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8599),
+                            IsCompleted = false,
+                            Title = "Todo Item 19",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8605),
+                            IsCompleted = false,
+                            Title = "Todo Item 20",
                             UserId = 1
                         });
                 });
 
-            modelBuilder.Entity("User", b =>
+            modelBuilder.Entity("MinimalApi.Models.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Password")
@@ -109,6 +261,15 @@ namespace MinimalApi.Data.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("PeriodStart");
 
+                    b.Property<int>("PermitLimit")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RateLimitWindowInMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Salt")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Username")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -118,30 +279,242 @@ namespace MinimalApi.Data.Migrations
                     b.ToTable("Users", (string)null);
 
                     b.ToTable(tb => tb.IsTemporal(ttb =>
-                        {
-                            ttb
-                                .HasPeriodStart("PeriodStart")
-                                .HasColumnName("PeriodStart");
-                            ttb
-                                .HasPeriodEnd("PeriodEnd")
-                                .HasColumnName("PeriodEnd");
-                        }
-                    ));
+                            {
+                                ttb.UseHistoryTable("UsersHistory");
+                                ttb
+                                    .HasPeriodStart("PeriodStart")
+                                    .HasColumnName("PeriodStart");
+                                ttb
+                                    .HasPeriodEnd("PeriodEnd")
+                                    .HasColumnName("PeriodEnd");
+                            }));
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            CreatedOn = new DateTime(2021, 12, 1, 5, 47, 6, 969, DateTimeKind.Utc).AddTicks(6423),
-                            Email = "admin@example.com",
-                            Password = "admin",
-                            Username = "admin"
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 869, DateTimeKind.Utc).AddTicks(685),
+                            Email = "user1@example.com",
+                            Password = "AN6YLIcG0+51BlsHfOi3ZK3W4KVfmsN7dPLGTwQLsdI=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "NsnBD1I1guDAdjG4lZckrA==",
+                            Username = "user1"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 876, DateTimeKind.Utc).AddTicks(9625),
+                            Email = "user2@example.com",
+                            Password = "LXwhZ6LLae6gfvTmv4rKWcmADa3ZEDKl0Fh5PsU9YUE=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "jxXBN/NymhpS345fHqnkVQ==",
+                            Username = "user2"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 884, DateTimeKind.Utc).AddTicks(9314),
+                            Email = "user3@example.com",
+                            Password = "htYrAmCaaCJzWEQWjxJROIhGBB1U2cFeC6X+wsA1xBo=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "jGQwJlTYmd9S8vJDa81WPQ==",
+                            Username = "user3"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 892, DateTimeKind.Utc).AddTicks(8780),
+                            Email = "user4@example.com",
+                            Password = "0GnJxhkoQyMYO2+nJu5YsH0dKp+1VVAehwqXtAHUMeM=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "+t0GHYdVs733ptn6yGj+vA==",
+                            Username = "user4"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 901, DateTimeKind.Utc).AddTicks(3214),
+                            Email = "user5@example.com",
+                            Password = "oVSDLirAe+lpcmNMYv5Ih7aDLmX80ZAB/PP355jUpzg=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "vIe0CFzUUowAC0WecDjtyg==",
+                            Username = "user5"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 909, DateTimeKind.Utc).AddTicks(1216),
+                            Email = "user6@example.com",
+                            Password = "e5WxSyXYk2dWfw+tbL9dXi0pUTBehYroEPr75DifyTc=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "6zRnS9CJUJQbbM8mvkvpjg==",
+                            Username = "user6"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 917, DateTimeKind.Utc).AddTicks(5204),
+                            Email = "user7@example.com",
+                            Password = "KNWNI94BqhMLEZAtMAxziEMb7RUqsTFYHNg7gmivMew=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "M62oclMUwaaizoI2Lf9JPg==",
+                            Username = "user7"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 925, DateTimeKind.Utc).AddTicks(3555),
+                            Email = "user8@example.com",
+                            Password = "tGLUBDJEaNpgBpAzJ/k/PV75WFRPZ97v40lh2XN2H0Q=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "Kv7qYLkTTh0BupAufN8cDw==",
+                            Username = "user8"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 933, DateTimeKind.Utc).AddTicks(3533),
+                            Email = "user9@example.com",
+                            Password = "D3vOHuvrcnugG4t3V9sAx+jAPu+m+d2oIwExxkIPPOk=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "U3UqmEtZ2dSSp4Eu0J0ndA==",
+                            Username = "user9"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 941, DateTimeKind.Utc).AddTicks(1601),
+                            Email = "user10@example.com",
+                            Password = "ezST9x6G4unnrUJBl7NTradgWSk8HUQ6HFugsyDzEJ8=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "bo6rShR96jIvNsLBvSAjDg==",
+                            Username = "user10"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 949, DateTimeKind.Utc).AddTicks(688),
+                            Email = "user11@example.com",
+                            Password = "fqw+Z+iYIueunfNQCjM6R8F9LLlQZ/5vWzThb/pq9AE=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "G0/PpqUxGB5x0uHDstZn9g==",
+                            Username = "user11"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 956, DateTimeKind.Utc).AddTicks(9861),
+                            Email = "user12@example.com",
+                            Password = "GnhquivNzj1Yk5mRE0J/MzwrrOT0+vEtuhW3KG5Z7tE=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "nQ782mnk8i6M8e2XEAyphg==",
+                            Username = "user12"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 964, DateTimeKind.Utc).AddTicks(8956),
+                            Email = "user13@example.com",
+                            Password = "H1xx5Z4nYHDtNEnFPdvxNNjWkwM+vMnZ199xB/+U3QU=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "qaK4CE/z714+WODy9sfDeA==",
+                            Username = "user13"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 972, DateTimeKind.Utc).AddTicks(7730),
+                            Email = "user14@example.com",
+                            Password = "FLV2KRFYaXs7NGFXmT0NqSoNwMoiU7LDxLjcw3AWKUI=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "AsuZ15QQrFfj3brX3A/T5A==",
+                            Username = "user14"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 980, DateTimeKind.Utc).AddTicks(9987),
+                            Email = "user15@example.com",
+                            Password = "/C53tD6/AzRgkGMna7f+0b5oLRWQxf7AUB74PYVgA9M=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "e94HOP5fyNmcNUTK6/BAQg==",
+                            Username = "user15"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 988, DateTimeKind.Utc).AddTicks(8567),
+                            Email = "user16@example.com",
+                            Password = "I2Llly2+nbQHgQHLZGtbN7+0y+zeQqyG2IxzOigYqI0=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "v28yZ48vQmxi0fcKEPMLzg==",
+                            Username = "user16"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 32, 997, DateTimeKind.Utc).AddTicks(575),
+                            Email = "user17@example.com",
+                            Password = "sQDNH7W2ynRBUs4me4Ec6CkK66wtAqifjll4H4eyJOg=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "nKHqzLNm3VCRDlsp9A8WbQ==",
+                            Username = "user17"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 4, DateTimeKind.Utc).AddTicks(9057),
+                            Email = "user18@example.com",
+                            Password = "U7wUwWm/2fnMCHhvXs/+nnLxMPLI0FuI11K/iUsMN6s=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "sULx6Y0zwQrYNqsTRMtI9Q==",
+                            Username = "user18"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 12, DateTimeKind.Utc).AddTicks(9932),
+                            Email = "user19@example.com",
+                            Password = "FUKc6izKXoycZ3H3T8klmvO+PqcPytsSjb3R8tlpr7o=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "2YgokXOnyg7eTolchWTbFg==",
+                            Username = "user19"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CreatedOn = new DateTime(2025, 11, 19, 0, 58, 33, 20, DateTimeKind.Utc).AddTicks(8203),
+                            Email = "user20@example.com",
+                            Password = "vkzrPnfMK1upOwepmXIbBvnu01o7K7x+u/zmuBA08+U=",
+                            PermitLimit = 60,
+                            RateLimitWindowInMinutes = 5,
+                            Salt = "NUE7swqnWUjIRy8VSj8ILQ==",
+                            Username = "user20"
                         });
                 });
 
-            modelBuilder.Entity("TodoItem", b =>
+            modelBuilder.Entity("MinimalApi.Models.TodoItem", b =>
                 {
-                    b.HasOne("User", "User")
+                    b.HasOne("MinimalApi.Models.User", "User")
                         .WithMany("Todos")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -150,7 +523,7 @@ namespace MinimalApi.Data.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("User", b =>
+            modelBuilder.Entity("MinimalApi.Models.User", b =>
                 {
                     b.Navigation("Todos");
                 });
