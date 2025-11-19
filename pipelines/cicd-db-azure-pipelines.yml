@@ -17,19 +17,16 @@ stages:
      steps:
       - task: UseDotNet@2
         inputs:
-            version: "8.0.22"
+            version: "8.0.x"
       - task: DotNetCoreCLI@2
         displayName: Install EF Core Tool
         inputs:
           command: custom
           custom: "tool"
           arguments:  install --global dotnet-ef --version 8.0.22
-      - task: DotNetCoreCLI@2
-        displayName: Install EF Core Tool
+      - task: CmdLine@2
         inputs:
-          command: custom
-          custom: "tool"
-          arguments:  install --global dotnet-ef --version 8.0.22
+          script: 'dotnet ef migrations script --project Source/MinimalApi.csproj --startup-project Source/MinimalApi.csproj --output $(build.artifactstagingdirectory)/migrations/TodoDbContext.sql --context TodoDbContext --verbose --idempotent'
       # - task: efcore-migration-script-generator-task@1
       #   displayName: 'Generate Migration Scripts'
       #   inputs:
@@ -45,3 +42,19 @@ stages:
  - stage: DEV
    jobs:
    - job: 'deploy'
+   steps:
+    - task: DownloadBuildArtifacts@1
+      inputs:
+        buildType: 'current'
+        downloadType: 'single'
+        artifactName: 'migrations'
+        downloadPath: '$(System.ArtifactsDirectory)'
+    - task: SqlAzureDacpacDeployment@1
+      inputs:
+        azureSubscription: 'aplab2025demo-ARM connection'
+        AuthenticationType: 'servicePrincipal'
+        ServerName: 'aplab2025webapp-server.database.windows.net'
+        DatabaseName: 'aplab2025webapp-database'
+        deployType: 'SqlTask'
+        SqlFile: '$(System.ArtifactsDirectory)/migrations/TodoDbContext.sql'
+        IpDetectionMethod: 'AutoDetect'
