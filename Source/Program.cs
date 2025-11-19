@@ -168,10 +168,12 @@ app.UseWebSockets();
 
 var scope = app.Services.CreateScope();
 var databaseContext = scope.ServiceProvider.GetService<TodoDbContext>();
-if (databaseContext != null)
-{
-    databaseContext.Database.EnsureCreated();
-}
+//if (databaseContext != null)
+//{
+//    databaseContext.Database.EnsureCreated();
+// Or
+//    databaseContext.Database.Migrate();
+//}
 
 app.MapGroup("/todoitems")
     .MapApiEndpoints()
