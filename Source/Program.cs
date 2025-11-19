@@ -106,8 +106,12 @@ builder.Services.AddAuthentication("Bearer").AddJwtBearer(options =>
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key))
     };
 });
-builder.Services.AddDbContextFactory<TodoDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DatabaseConnectionString")));
-//builder.Services.AddDbContextFactory<TodoDbContext>(options => options.UseInMemoryDatabase($"MinimalApiDb-{Guid.NewGuid()}"));
+
+// use for SQL server
+//builder.Services.AddDbContextFactory<TodoDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DatabaseConnectionString")));
+
+// use for in-memory database (local development only)
+builder.Services.AddDbContextFactory<TodoDbContext>(options => options.UseInMemoryDatabase($"MinimalApiDb-{Guid.NewGuid()}"));
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(setup =>
@@ -168,12 +172,13 @@ app.UseWebSockets();
 
 var scope = app.Services.CreateScope();
 var databaseContext = scope.ServiceProvider.GetService<TodoDbContext>();
-//if (databaseContext != null)
-//{
-//    databaseContext.Database.EnsureCreated();
-// Or
-//    databaseContext.Database.Migrate();
-//}
+if (databaseContext != null)
+{
+    // create context on app starrtup using the user in DatabaseConnectionString
+    databaseContext.Database.EnsureCreated();
+    // Or
+    //    databaseContext.Database.Migrate();
+}
 
 app.MapGroup("/todoitems")
     .MapApiEndpoints()
