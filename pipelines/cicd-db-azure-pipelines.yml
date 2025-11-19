@@ -44,7 +44,8 @@ stages:
 - stage: DEV
   jobs:
   - job: 'deploy'
-    pool: 'windows-latest'
+    pool:
+      vmImage: 'ubuntu-latest'
     steps:
     - task: DownloadBuildArtifacts@1
       inputs:
@@ -52,6 +53,7 @@ stages:
         downloadType: 'single'
         artifactName: 'migrations'
         downloadPath: '$(System.ArtifactsDirectory)'
+    # windows only task
     - task: SqlAzureDacpacDeployment@1
       inputs:
         azureSubscription: 'aplab2025demo-ARM connection'
